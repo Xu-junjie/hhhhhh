@@ -1,0 +1,595 @@
+/* 全局重置 + 基础样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #fef7fb 0%, #f0f8fb 100%); /* 温馨渐变色背景 */
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 20px 0;
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 60px; /* 为退出按钮预留空间 */
+}
+
+/* 颜色变量（补充缺失变量，统一配色） */
+:root {
+  --pink: #ff6b8b;
+  --pink-light: #ff8fa3;
+  --pink-dark: #e05678;
+  --blue: #4299e1;
+  --blue-dark: #3182ce; /* 补充缺失变量 */
+  --purple: #9f7aea;
+  --orange: #ed8936;
+  --green: #48bb78;
+  --white: #fff;
+  --text-dark: #333; /* 补充文本深色变量 */
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.text-pink {
+  color: var(--pink);
+}
+
+.text-blue {
+  color: var(--blue);
+}
+
+/* 容器类 */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 顶部装饰条 */
+.top-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, var(--pink), var(--blue), var(--purple), var(--orange), var(--green));
+  background-size: 200% 100%;
+  animation: gradientMove 15s ease infinite;
+  z-index: 10;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 标题区域 */
+.header-section {
+  text-align: center;
+  margin: 20px 0 50px;
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--pink);
+  margin-bottom: 15px;
+  text-shadow: 0 2px 10px rgba(255, 107, 139, 0.2);
+}
+
+.slogan {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* 甜蜜文案（优化动画效果） */
+.sweet-text {
+  font-size: 20px;
+  color: #555;
+  padding: 15px 25px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+  display: inline-block;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  opacity: 1;
+  transition: opacity 0.8s ease, transform 0.5s ease;
+}
+
+.sweet-text.fade {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.sweet-text:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 107, 139, 0.15);
+}
+
+/* 纪念日倒计时卡片 */
+.countdown-card {
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 60px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 107, 139, 0.1);
+}
+
+.countdown-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(255, 107, 139, 0.12);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap; /* 适配移动端 */
+}
+
+.card-title {
+  font-size: 24px;
+  color: var(--text-dark);
+  flex: 1;
+}
+
+.anniversary-name {
+  font-size: 18px;
+  color: var(--pink);
+  font-weight: 500;
+  white-space: nowrap; /* 防止文字换行 */
+}
+
+/* 倒计时内容（修复DOM结构） */
+.countdown-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  flex-wrap: wrap; /* 移动端自动换行 */
+}
+
+.empty-countdown {
+  font-size: 18px;
+  color: #666;
+  padding: 20px 40px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* 加载状态样式 */
+.loading-countdown {
+  font-size: 18px;
+  color: #666;
+  padding: 20px 40px;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #eee;
+  border-top: 3px solid var(--pink);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 倒计时数字样式（完善DOM结构） */
+.countdown-item {
+  text-align: center;
+  background-color: #fdf2f8;
+  padding: 15px 10px;
+  border-radius: 12px;
+  min-width: 80px; /* 保证最小宽度 */
+}
+
+.countdown-number {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--pink);
+  line-height: 1.2;
+}
+
+.countdown-label {
+  font-size: 16px;
+  color: #666;
+  margin-top: 8px;
+}
+
+.card-footer {
+  text-align: center;
+  font-size: 16px;
+  color: var(--blue);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.countdown-card:hover .card-footer {
+  color: var(--blue-dark);
+}
+
+/* 功能入口网格 */
+.function-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.function-card {
+  background-color: var(--white);
+  border-radius: 16px;
+  padding: 30px 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 功能卡片hover效果 */
+.function-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 功能卡片顶部小三角装饰 */
+.function-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  transition: border-bottom-color 0.3s ease;
+}
+
+.function-card:nth-child(1):hover::before {
+  border-bottom-color: var(--blue);
+}
+
+.function-card:nth-child(2):hover::before {
+  border-bottom-color: var(--orange);
+}
+
+.function-card:nth-child(3):hover::before {
+  border-bottom-color: var(--green);
+}
+
+.function-card:nth-child(4):hover::before {
+  border-bottom-color: var(--purple);
+}
+
+.function-card:nth-child(5):hover::before {
+  border-bottom-color: var(--pink);
+}
+
+.function-card:nth-child(6):hover::before {
+  border-bottom-color: var(--blue-dark);
+}
+
+.card-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.function-card:hover .card-icon {
+  transform: scale(1.1);
+}
+
+.card-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #666;
+}
+
+/* 功能卡片图标颜色区分 */
+.function-card:nth-child(1) .card-icon {
+  color: var(--blue);
+}
+
+.function-card:nth-child(2) .card-icon {
+  color: var(--orange);
+}
+
+.function-card:nth-child(3) .card-icon {
+  color: var(--green);
+}
+
+.function-card:nth-child(4) .card-icon {
+  color: var(--purple);
+}
+
+.function-card:nth-child(5) .card-icon {
+  color: var(--pink);
+}
+
+.function-card:nth-child(6) .card-icon {
+  color: var(--blue-dark);
+}
+
+/* 页脚 */
+.page-footer {
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 25px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  text-align: center;
+  margin-top: 40px;
+}
+
+.page-footer p {
+  color: #666;
+  font-size: 16px;
+}
+
+/* 情侣头像区 */
+.couple-avatar {
+  text-align: center;
+  margin: 30px 0 20px;
+}
+
+.avatar-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+  border: 4px solid var(--pink-light);
+  box-shadow: 0 5px 20px rgba(255, 107, 139, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.avatar-container:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(255, 107, 139, 0.3);
+}
+
+.couple-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-mask {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.avatar-container:hover .avatar-mask {
+  opacity: 1;
+}
+
+/* 纪念日天数提示 */
+.anniversary-days {
+  margin-left: 15px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* 数据概览卡片 */
+.stats-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  margin-bottom: 80px;
+}
+
+.stats-item {
+  text-align: center;
+  padding: 15px 10px;
+  border-radius: 12px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.stats-item:hover {
+  transform: translateY(-3px);
+  background-color: rgba(255, 107, 139, 0.05);
+}
+
+.stats-item i {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: var(--pink);
+}
+
+.stats-item:nth-child(1) i {
+  color: var(--blue);
+}
+
+.stats-item:nth-child(2) i {
+  color: var(--green);
+}
+
+.stats-item:nth-child(3) i {
+  color: var(--purple);
+}
+
+.stats-label {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.stats-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* 退出登录按钮样式优化 */
+#logoutBtn {
+  background: var(--pink);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(255,107,139,0.3);
+  transition: all 0.3s ease;
+}
+
+#logoutBtn:hover {
+  background: var(--pink-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255,107,139,0.4);
+}
+
+#logoutBtn:active {
+  transform: translateY(0);
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 34px;
+  }
+
+  .sweet-text {
+    font-size: 18px;
+    padding: 12px 20px;
+  }
+
+  .countdown-card {
+    padding: 25px 20px;
+  }
+
+  .countdown-number {
+    font-size: 36px;
+  }
+
+  .function-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .stats-overview {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .anniversary-name {
+    margin-top: 10px;
+    flex: 100%; /* 移动端独占一行 */
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-top: 50px;
+  }
+
+  .main-title {
+    font-size: 28px;
+  }
+
+  .slogan {
+    font-size: 16px;
+  }
+
+  .sweet-text {
+    font-size: 16px;
+    padding: 10px 15px;
+    width: 100%;
+  }
+
+  .countdown-content {
+    gap: 10px;
+  }
+
+  .countdown-item {
+    min-width: 60px;
+    padding: 10px 5px;
+  }
+
+  .countdown-number {
+    font-size: 28px;
+  }
+
+  .countdown-label {
+    font-size: 14px;
+  }
+
+  .function-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .function-card {
+    padding: 25px 20px;
+  }
+
+  .page-footer p {
+    font-size: 14px;
+  }
+
+  .avatar-container {
+    width: 100px;
+    height: 100px;
+  }
+
+  .stats-overview {
+    grid-template-columns: 1fr 1fr;
+    padding: 20px 15px;
+  }
+
+  .stats-value {
+    font-size: 18px;
+  }
+
+  #logoutBtn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}

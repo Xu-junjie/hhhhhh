@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>照片详情 | 甜蜜回忆</title>
+  <!-- 引入字体图标 -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="moment-detail.css">
+  <!-- 网页图标 -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><circle cx=%2264%22 cy=%2264%22 r=%2256%22 fill=%22%239f7aea%22/><path d=%22M88 64c0 13.2-10.8 24-24 24s-24-10.8-24-24 10.8-24 24-24 24 10.8 24 24zm0-32c-17.6 0-32 14.4-32 32s14.4 32 32 32 32-14.4 32-32-14.4-32-32-32z%22 fill=%22white%22/><path d=%22M48 36h32v12H48z%22 fill=%22white%22/></svg>" type="image/svg+xml">
+</head>
+<body>
+  <!-- 顶部导航栏（保持统一风格，新增返回列表按钮） -->
+  <header class="page-header">
+    <div class="container">
+      <button onclick="goBackToMoment()" class="back-btn">
+        <i class="fas fa-arrow-left"></i> 返回列表
+      </button>
+      <h1><i class="fas fa-image text-purple"></i> 照片详情</h1>
+      <button onclick="deleteThisMoment()" class="delete-btn">
+        <i class="fas fa-trash"></i> 删除
+      </button>
+    </div>
+  </header>
+
+  <!-- 主内容区（分栏布局：照片区+信息区，网页特色） -->
+  <main class="container">
+    <div class="detail-grid">
+      <!-- 左侧：照片展示区（大图突出） -->
+      <section class="photo-display">
+        <div class="photo-container">
+          <img id="detailImg" src="" alt="照片详情" class="detail-photo">
+        </div>
+      </section>
+
+      <!-- 右侧：照片信息+评论区 -->
+      <section class="photo-info-comment">
+        <!-- 照片基本信息 -->
+        <div class="info-card">
+          <div class="info-item">
+            <span class="info-label"><i class="fas fa-tag text-purple"></i> 标签：</span>
+            <span id="infoTag" class="info-value">加载中...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label"><i class="fas fa-comment text-purple"></i> 描述：</span>
+            <span id="infoDesc" class="info-value">加载中...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label"><i class="fas fa-calendar text-purple"></i> 日期：</span>
+            <span id="infoDate" class="info-value">加载中...</span>
+          </div>
+        </div>
+
+        <!-- 评论区 -->
+        <div class="comment-section">
+          <h2 class="comment-title">
+            <i class="fas fa-comments text-purple"></i> 甜蜜留言
+          </h2>
+
+          <!-- 评论输入框 -->
+          <div class="comment-input-box">
+            <textarea 
+              id="commentInput" 
+              placeholder="写下你们的心情或回忆吧～"
+              class="comment-input"
+            ></textarea>
+            <button onclick="addComment()" class="send-comment-btn">
+              <i class="fas fa-paper-plane"></i> 发布
+            </button>
+          </div>
+
+          <!-- 评论列表 -->
+          <div class="comment-list" id="commentList">
+            <!-- 评论将由JS渲染 -->
+            <div class="empty-comment">还没有评论哦，快来抢沙发～</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 页脚（保持统一） -->
+  <footer class="page-footer">
+    <div class="container">
+      <p>&copy; 2025 爱情时光机 | 记录每一个甜蜜瞬间</p>
+      <div class="social-icons">
+        <a href="javascript:;" class="social-icon"><i class="fab fa-weixin"></i></a>
+        <a href="javascript:;" class="social-icon"><i class="fab fa-qq"></i></a>
+        <a href="javascript:;" class="social-icon"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 引入JS文件 -->
+  <script>
+    // 模拟 webUtil 工具（确保JS正常运行）
+    const webUtil = {
+      storage: {
+        getSync(key) {
+          return localStorage.getItem(key) ? JSON.parse(localStorage.getItem(key)) : null;
+        },
+        setSync(key, value) {
+          localStorage.setItem(key, JSON.stringify(value));
+        },
+        removeSync(key) {
+          localStorage.removeItem(key);
+        }
+      }
+    };
+  </script>
+  <script src="moment-detail.js"></script>
+</body>
+</html>

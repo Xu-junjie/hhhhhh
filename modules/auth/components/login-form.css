@@ -1,0 +1,114 @@
+/* 原login.css的工具类（仅保留登录模块用的） */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+.backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+}
+
+/* 表单卡片样式 */
+.login-form-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-title {
+  text-align: center;
+  color: #ff6b8b;
+  margin-bottom: 30px;
+  font-size: 24px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 表单组样式 */
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 16px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #ff6b8b;
+}
+
+/* 密码输入框容器 */
+.password-input {
+  position: relative;
+}
+
+.password-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: #ff6b8b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-btn:hover {
+  background: #e05678; /* 原pink-dark变量，对应index.css的--pink-dark */
+}
+
+/* 提示信息框 */
+.message-box {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.error-msg {
+  color: #ef4444; /* 红色错误提示 */
+  font-size: 14px;
+}
+
+.success-msg {
+  color: #10b981; /* 绿色成功提示 */
+  font-size: 14px;
+}
+
+/* 输入框错误边框 */
+.border-red-500 {
+  border-color: #ef4444 !important;
+}
+
+/* 浮动动画（原animate-float） */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
